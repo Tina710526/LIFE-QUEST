@@ -37,6 +37,14 @@
 .feedback-list{display:grid;gap:9px;margin:15px 0}.feedback-row{background:#f8f9fb;border-radius:12px;padding:11px 13px;font-size:12px;line-height:1.7}
 @media(max-width:800px){.game-wrap{grid-template-columns:1fr}.shop-items{grid-template-columns:1fr}}
 
+
+/* P10-P12 player systems */
+.extra-nav{margin-top:4px}.extra-nav button{width:100%;display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:14px;background:transparent;color:#7d8799;text-align:left;margin:3px 0;font-weight:600}.extra-nav button.active,.extra-nav button:hover{background:#edf4fa;color:#547ca3}
+.summary-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0}.summary-box{background:#f8f9fb;border:1px solid #edf0f3;border-radius:16px;padding:15px;text-align:center}.summary-box .big{font-size:25px}.summary-box b{display:block;font-size:18px}.summary-box small{font-size:10px;color:#929cad}
+.inventory-grid,.badge-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-top:15px}.inventory-item,.badge-card{border:1px solid #ececf0;background:#fff;border-radius:17px;padding:17px;text-align:center}.inventory-item .item-art,.badge-card .badge-art{font-size:36px;margin-bottom:8px}.inventory-item b,.badge-card b{display:block;font-size:13px}.inventory-item p,.badge-card p{font-size:10px;color:#929cad;line-height:1.7;margin:6px 0}.badge-card.locked{opacity:.48;background:#f8f9fb}
+.progress-track{height:9px;background:#edf0f3;border-radius:20px;overflow:hidden;margin:8px 0 13px}.progress-track span{display:block;height:100%;background:#8db8df;border-radius:20px}.skill-row{display:grid;grid-template-columns:105px 1fr 35px;gap:10px;align-items:center;margin:13px 0;font-size:11px}.history-row{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #f0f0f0}.history-row:last-child{border:0}.history-icon{width:40px;height:40px;border-radius:13px;background:#edf4fa;display:grid;place-items:center;font-size:20px}.history-row b{font-size:12px}.history-row small{display:block;color:#9ba4b3;font-size:10px;margin-top:3px}.history-reward{margin-left:auto;color:#b38d4d;font-size:11px;font-weight:700}.ai-note{background:#f3eff9;color:#7d6c99;border-radius:14px;padding:13px;font-size:11px;line-height:1.8;margin:14px 0}
+@media(max-width:950px){.inventory-grid,.badge-grid{grid-template-columns:repeat(2,1fr)}.summary-grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:650px){.inventory-grid,.badge-grid{grid-template-columns:1fr 1fr}.skill-row{grid-template-columns:85px 1fr 30px}.mobile-nav{overflow-x:auto;justify-content:flex-start}.mobile-nav button{min-width:54px}}
+
 </style>
 </head>
 <body>
@@ -51,6 +59,11 @@
  <button data-go="quests"><span class="ico">📜</span>任務中心</button>
  <button data-go="task"><span class="ico">🎮</span>任務挑戰</button>
  <button data-go="chat"><span class="ico">💬</span>NPC 對話</button>
+ </div>
+ <div class="extra-nav"><div class="nav-label">MY ADVENTURE</div>
+  <button data-go="inventory"><span class="ico">🎒</span>冒險背包</button>
+  <button data-go="achievements"><span class="ico">🏅</span>成就徽章</button>
+  <button data-go="records"><span class="ico">📊</span>玩家紀錄</button>
  </div>
  <div class="side-bottom">☁️ <b>今天也來一場小冒險吧！</b><br>在 LIFE CITY 裡，學會生活中的超能力。</div>
 </aside>
@@ -183,18 +196,55 @@
   </div>
  </section>
 
+
+<section class="screen" id="inventory">
+ <div class="eyebrow">P10 · ADVENTURE INVENTORY</div><h2 class="heading">我的冒險背包</h2><p class="sub">每次完成挑戰，都有機會把新的收藏帶回家！</p>
+ <div class="summary-grid">
+  <div class="summary-box"><div class="big">🎒</div><b id="inventoryKinds">0</b><small>道具種類</small></div>
+  <div class="summary-box"><div class="big">📦</div><b id="inventoryCount">0</b><small>道具總數</small></div>
+  <div class="summary-box"><div class="big">🪙</div><b id="inventoryCoins">0</b><small>目前金幣</small></div>
+  <div class="summary-box"><div class="big">⭐</div><b id="inventoryLevel">Lv. 1</b><small>目前等級</small></div>
+ </div>
+ <div class="panel"><div class="section-row" style="margin-top:0"><h3>🎁 收藏道具</h3><span class="eyebrow">YOUR ITEMS</span></div><div class="inventory-grid" id="inventoryGrid"></div><p id="inventoryEmpty" class="sub center" style="margin:22px 0 5px">目前還沒有道具，完成第一個任務就能獲得收藏！</p></div>
+ <div style="margin-top:15px"><button class="btn secondary" onclick="go('city')">返回城市</button></div>
+</section>
+<section class="screen" id="achievements">
+ <div class="eyebrow">P11 · ACHIEVEMENT COLLECTION</div><h2 class="heading">成就徽章</h2><p class="sub">把每一次努力變成紀錄，收集屬於你的冒險勳章！</p>
+ <div class="summary-grid">
+  <div class="summary-box"><div class="big">🏅</div><b id="badgeUnlocked">0</b><small>已解鎖徽章</small></div>
+  <div class="summary-box"><div class="big">🔒</div><b id="badgeLocked">5</b><small>尚未解鎖</small></div>
+  <div class="summary-box"><div class="big">📜</div><b id="badgeTasks">0</b><small>完成任務</small></div>
+  <div class="summary-box"><div class="big">✨</div><b id="badgeXp">0</b><small>累積經驗值</small></div>
+ </div>
+ <div class="badge-grid" id="badgeGrid"></div><div class="ai-note">🌟 徽章會依照你的遊戲紀錄自動解鎖，不需要另外領取。</div>
+</section>
+<section class="screen" id="records">
+ <div class="eyebrow">P12 · PLAYER PROFILE</div><h2 class="heading">我的冒險紀錄</h2><p class="sub">看看自己累積了多少經驗，以及哪些生活技能正在成長。</p>
+ <div class="panel"><div style="display:flex;align-items:center;gap:14px"><div id="recordAvatar" style="width:62px;height:62px;border-radius:20px;background:#f7e9ed;display:grid;place-items:center;font-size:34px">🐰</div><div><b id="recordName" style="font-size:17px">冒險者</b><div id="recordLevel" style="font-size:11px;color:#8b9bb0;margin-top:5px">Lv. 1 · 0 XP</div></div></div><div class="progress-track"><span id="xpProgress" style="width:0%"></span></div><small id="xpCaption" style="font-size:10px;color:#9ba4b3">距離下一級還有 100 XP</small></div>
+ <div class="summary-grid">
+  <div class="summary-box"><div class="big">⭐</div><b id="recordXp">0</b><small>累積 XP</small></div><div class="summary-box"><div class="big">🪙</div><b id="recordCoins">0</b><small>冒險金幣</small></div><div class="summary-box"><div class="big">📜</div><b id="recordDone">0</b><small>完成任務</small></div><div class="summary-box"><div class="big">🏅</div><b id="recordBadges">0</b><small>獲得徽章</small></div>
+ </div>
+ <div class="panel"><h3>🧠 生活技能成長</h3>
+  <div class="skill-row"><span>預算規劃</span><div class="progress-track"><span id="skillBudget" style="width:0%"></span></div><b id="skillBudgetText">0%</b></div>
+  <div class="skill-row"><span>需求判斷</span><div class="progress-track"><span id="skillNeeds" style="width:0%"></span></div><b id="skillNeedsText">0%</b></div>
+  <div class="skill-row"><span>問題解決</span><div class="progress-track"><span id="skillSolve" style="width:0%"></span></div><b id="skillSolveText">0%</b></div>
+ </div>
+ <div class="panel" style="margin-top:15px"><h3>📖 最近任務紀錄</h3><div id="historyList"></div></div>
+ <div class="ai-note" id="playerSuggestion">🌱 完成任務後，這裡會整理你的學習建議。</div>
+</section>
+
 </main>
 </div>
-<nav class="mobile-nav"><button class="active" data-go="home"><span>🏡</span>首頁</button><button data-go="character"><span>🧑‍🚀</span>角色</button><button data-go="city"><span>🗺️</span>地圖</button><button data-go="quests"><span>📜</span>任務</button></nav>
+<nav class="mobile-nav"><button class="active" data-go="home"><span>🏡</span>首頁</button><button data-go="city"><span>🗺️</span>地圖</button><button data-go="quests"><span>📜</span>任務</button><button data-go="inventory"><span>🎒</span>背包</button><button data-go="achievements"><span>🏅</span>成就</button><button data-go="records"><span>📊</span>紀錄</button></nav>
 <div class="toast" id="toast"></div>
 <div class="modal-bg" id="modalBg"><div class="modal"><div style="font-size:30px">✨</div><h3 id="modalTitle">AI 任務生成</h3><p id="modalText">這是原型展示內容。</p><button class="btn primary" onclick="closeModal()">知道了</button></div></div>
 <script>
-let player={name:'冒險者',avatar:'🐰',level:1,coins:0,done:0};
+let player={name:'冒險者',avatar:'🐰',level:1,coins:0,done:0,xp:0,inventory:{},badges:[],history:[],skills:{budget:0,needs:0,solve:0},completedQuestIds:[]};
 let selectedAvatar='🐰';
-try{const saved=JSON.parse(localStorage.getItem('lifeQuestPlayer')||'null');if(saved)player={...player,...saved}}catch(e){}
-function updatePlayer(){document.getElementById('miniName').textContent=player.name;document.getElementById('miniAvatar').textContent=player.avatar;document.getElementById('homeLevel').textContent='Lv. '+player.level;document.getElementById('homeCoins').textContent=player.coins;document.getElementById('homeDone').textContent=player.done;document.getElementById('nickname').value=player.name==='冒險者'?'':player.name;selectedAvatar=player.avatar;document.querySelectorAll('.avatar-choice').forEach(b=>b.classList.toggle('selected',b.dataset.avatar===selectedAvatar))}
+try{const saved=JSON.parse(localStorage.getItem('lifeQuestPlayer')||'null');if(saved)player={...player,...saved,inventory:saved.inventory||{},badges:saved.badges||[],history:saved.history||[],skills:saved.skills||{budget:0,needs:0,solve:0},completedQuestIds:saved.completedQuestIds||[]}}catch(e){}
+function updatePlayer(){document.getElementById('miniName').textContent=player.name;document.getElementById('miniAvatar').textContent=player.avatar;document.getElementById('homeLevel').textContent='Lv. '+player.level;document.getElementById('homeCoins').textContent=player.coins;document.getElementById('homeDone').textContent=player.done;document.getElementById('nickname').value=player.name==='冒險者'?'':player.name;selectedAvatar=player.avatar;document.querySelectorAll('.avatar-choice').forEach(b=>b.classList.toggle('selected',b.dataset.avatar===selectedAvatar));const hb=document.querySelector('.stats .stat:nth-child(4) b');if(hb)hb.textContent=(player.badges||[]).length;renderPlayerPages()}
 function save(){localStorage.setItem('lifeQuestPlayer',JSON.stringify(player));updatePlayer()}
-function go(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('active',s.id===id));document.querySelectorAll('[data-go]').forEach(b=>b.classList.toggle('active',b.dataset.go===id));const names={home:'冒險首頁',character:'角色設定',tutorial:'新手指南',city:'探索城市',quests:'任務中心',district:'街區介紹',task:'任務挑戰',chat:'NPC 對話',results:'任務結算'};document.getElementById('crumb').textContent=names[id]||'冒險';window.scrollTo({top:0,behavior:'smooth'})}
+function go(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('active',s.id===id));document.querySelectorAll('[data-go]').forEach(b=>b.classList.toggle('active',b.dataset.go===id));const names={home:'冒險首頁',character:'角色設定',tutorial:'新手指南',city:'探索城市',quests:'任務中心',district:'街區介紹',task:'任務挑戰',chat:'NPC 對話',results:'任務結算',inventory:'冒險背包',achievements:'成就徽章',records:'玩家紀錄'};document.getElementById('crumb').textContent=names[id]||'冒險';window.scrollTo({top:0,behavior:'smooth'})}
 document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));
 document.querySelectorAll('.avatar-choice').forEach(b=>b.addEventListener('click',()=>{selectedAvatar=b.dataset.avatar;document.querySelectorAll('.avatar-choice').forEach(x=>x.classList.toggle('selected',x===b))}));
 function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200)}
@@ -209,11 +259,11 @@ document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click'
 
 const shopState={rice:0,eggs:0,veggies:0,soap:0,water:0,snack:0,drink:0,toy:0};
 const shopMeta={rice:{price:90,need:1,name:'米'},eggs:{price:75,need:1,name:'雞蛋'},veggies:{price:60,need:1,name:'蔬菜'},soap:{price:55,need:1,name:'洗衣精'},water:{price:30,need:1,name:'飲用水'},snack:{price:65,need:0,name:'餅乾點心'},drink:{price:70,need:0,name:'手搖飲料'},toy:{price:120,need:0,name:'小玩偶'}};
-let questRewarded=false;
+let questRewarded=(player.completedQuestIds||[]).includes('shopping_weekly');
 function shopTotal(){return Object.keys(shopState).reduce((sum,k)=>sum+shopState[k]*shopMeta[k].price,0)}
 function changeQty(id,delta){shopState[id]=Math.max(0,Math.min(5,shopState[id]+delta));document.getElementById('qty-'+id).textContent=shopState[id];updateBudget()}
 function updateBudget(){const total=shopTotal();document.getElementById('budgetText').textContent='$'+total+' / $500';document.getElementById('budgetBar').style.width=Math.min(100,total/500*100)+'%';document.getElementById('budgetBar').style.background=total>500?'#d98c9a':'#84b69b'}
-function resetShop(){Object.keys(shopState).forEach(k=>{shopState[k]=0;document.getElementById('qty-'+k).textContent='0'});questRewarded=false;updateBudget();toast('購物清單已清空！')}
+function resetShop(){Object.keys(shopState).forEach(k=>{shopState[k]=0;document.getElementById('qty-'+k).textContent='0'});updateBudget();toast('購物清單已清空！')}
 function submitQuest(){
  const total=shopTotal(),essential=Object.keys(shopState).filter(k=>shopMeta[k].need).reduce((n,k)=>n+shopState[k],0),wants=Object.keys(shopState).filter(k=>!shopMeta[k].need).reduce((n,k)=>n+shopState[k],0);
  const under=total<=500,score=Math.max(0,Math.min(100,Math.round((under?45:15)+(essential>=3?35:essential*10)+(wants<=1?20:wants<=2?12:4)-(total>500?25:0))));
@@ -229,7 +279,7 @@ function submitQuest(){
  notes.push(wants<=1?'✅ 有替想買的東西保留適當空間。':'💡 想要的商品不一定不能買，但要先確認基本需求和預算。');
  notes.push('📌 記得比較商品單價、確認家中是否還有庫存，也能避免重複購買。');
  document.getElementById('resultFeedback').innerHTML=notes.map(x=>'<div class="feedback-row">'+x+'</div>').join('');
- if(!questRewarded){player.coins=(player.coins||0)+coins;player.done=(player.done||0)+1;player.level=1+Math.floor(((player.xp||0)+xp)/100);player.xp=(player.xp||0)+xp;save();questRewarded=true;}
+ if(!player.completedQuestIds.includes('shopping_weekly')){player.coins=(player.coins||0)+coins;player.done=(player.done||0)+1;player.xp=(player.xp||0)+xp;player.level=1+Math.floor(player.xp/100);player.completedQuestIds.push('shopping_weekly');player.inventory.shopping_note=(player.inventory.shopping_note||0)+1;player.inventory.smart_coin=(player.inventory.smart_coin||0)+1;player.skills=player.skills||{budget:0,needs:0,solve:0};player.skills.budget=Math.min(100,(player.skills.budget||0)+(under?25:12));player.skills.needs=Math.min(100,(player.skills.needs||0)+(essential>=3?25:12));player.skills.solve=Math.min(100,(player.skills.solve||0)+15);player.history.unshift({title:'一週生活採購計畫',icon:'🛒',score:score,xp:xp,coins:coins,date:new Date().toLocaleDateString('zh-TW')});player.history=player.history.slice(0,20);unlockBadges();save();questRewarded=true;}
  go('results');
 }
 function addChatBubble(text,type){const box=document.getElementById('chatMessages');const b=document.createElement('div');b.className='chat-bubble '+type;b.textContent=text;box.appendChild(b);box.scrollTop=box.scrollHeight}
@@ -244,6 +294,23 @@ function npcReply(message){
 function sendChat(e){e.preventDefault();const input=document.getElementById('chatInput');const msg=input.value.trim();if(!msg)return;addChatBubble(msg,'user');input.value='';setTimeout(()=>addChatBubble(npcReply(msg),'npc'),250)}
 function quickAsk(msg){addChatBubble(msg,'user');setTimeout(()=>addChatBubble(npcReply(msg),'npc'),250)}
 
+
+const badgeDefinitions=[
+ {id:'first',icon:'🌱',name:'初次啟程',desc:'完成第一個生活挑戰。',test:p=>p.done>=1},
+ {id:'planner',icon:'🛒',name:'精明採購家',desc:'完成一週生活採購計畫。',test:p=>(p.completedQuestIds||[]).includes('shopping_weekly')},
+ {id:'xp100',icon:'⭐',name:'經驗累積者',desc:'累積 100 點經驗值。',test:p=>(p.xp||0)>=100},
+ {id:'coin100',icon:'💰',name:'小小富翁',desc:'累積 100 枚冒險金幣。',test:p=>(p.coins||0)>=100},
+ {id:'three',icon:'🏆',name:'冒險常客',desc:'完成 3 個生活挑戰。',test:p=>(p.done||0)>=3}
+];
+function unlockBadges(){player.badges=player.badges||[];badgeDefinitions.forEach(b=>{if(b.test(player)&&!player.badges.includes(b.id))player.badges.push(b.id)})}
+function renderPlayerPages(){
+ const inv=player.inventory||{};const defs=[{id:'shopping_note',icon:'📝',name:'聰明採購筆記',desc:'記錄預算分配與購物優先順序。'},{id:'smart_coin',icon:'🪙',name:'精明消費紀念幣',desc:'完成購物挑戰後獲得的紀念收藏。'}];const owned=defs.filter(x=>(inv[x.id]||0)>0);const ig=document.getElementById('inventoryGrid');
+ if(ig){ig.innerHTML=owned.map(x=>`<div class="inventory-item"><div class="item-art">${x.icon}</div><b>${x.name}</b><p>${x.desc}</p><span class="item-tag">持有 ${inv[x.id]} 個</span></div>`).join('');document.getElementById('inventoryEmpty').style.display=owned.length?'none':'block';document.getElementById('inventoryKinds').textContent=owned.length;document.getElementById('inventoryCount').textContent=owned.reduce((n,x)=>n+inv[x.id],0);document.getElementById('inventoryCoins').textContent=player.coins||0;document.getElementById('inventoryLevel').textContent='Lv. '+(player.level||1)}
+ const bg=document.getElementById('badgeGrid');if(bg){bg.innerHTML=badgeDefinitions.map(b=>{const got=(player.badges||[]).includes(b.id);return `<div class="badge-card ${got?'':'locked'}"><div class="badge-art">${got?b.icon:'🔒'}</div><b>${b.name}</b><p>${b.desc}</p><span class="item-tag ${got?'':'want'}">${got?'已解鎖':'尚未解鎖'}</span></div>`}).join('');document.getElementById('badgeUnlocked').textContent=(player.badges||[]).length;document.getElementById('badgeLocked').textContent=badgeDefinitions.length-(player.badges||[]).length;document.getElementById('badgeTasks').textContent=player.done||0;document.getElementById('badgeXp').textContent=player.xp||0}
+ if(document.getElementById('recordAvatar')){document.getElementById('recordAvatar').textContent=player.avatar;document.getElementById('recordName').textContent=player.name;document.getElementById('recordLevel').textContent=`Lv. ${player.level||1} · ${player.xp||0} XP`;document.getElementById('recordXp').textContent=player.xp||0;document.getElementById('recordCoins').textContent=player.coins||0;document.getElementById('recordDone').textContent=player.done||0;document.getElementById('recordBadges').textContent=(player.badges||[]).length;const within=(player.xp||0)%100;document.getElementById('xpProgress').style.width=within+'%';document.getElementById('xpCaption').textContent=`距離下一級還有 ${100-within} XP`;const sk=player.skills||{};[['budget','Budget'],['needs','Needs'],['solve','Solve']].forEach(([k,id])=>{const v=Math.min(100,sk[k]||0);document.getElementById('skill'+id).style.width=v+'%';document.getElementById('skill'+id+'Text').textContent=v+'%'});const hist=player.history||[];document.getElementById('historyList').innerHTML=hist.length?hist.map(h=>`<div class="history-row"><div class="history-icon">${h.icon||'📜'}</div><div><b>${h.title}</b><small>${h.date||'已完成'} · 得分 ${h.score} 分</small></div><span class="history-reward">+${h.xp} XP</span></div>`).join(''):'<p class="sub" style="margin:10px 0">目前還沒有任務紀錄，完成挑戰後就會出現在這裡。</p>';const suggestion=(sk.budget||0)>=25?'你已經開始掌握預算分配，可以繼續練習比價與規劃。':(player.done||0)>0?'持續練習分辨需要與想要，會讓你的消費選擇更有方向。':'先從精明購物街開始，完成第一個任務來累積生活技能吧！';document.getElementById('playerSuggestion').textContent='🌱 冒險建議：'+suggestion}
+}
+
+unlockBadges();
 updatePlayer();
 </script>
 </body>
